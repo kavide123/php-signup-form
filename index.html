@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --panel: #13161d;
+      --border: rgba(255,255,255,0.07);
+      --accent: #4fffb0;
+      --text: #eef0f4;
+      --muted: #6b7280;
+      --input-bg: #1a1d26;
+    }
+
+    body {
+      font-family: 'Epilogue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,255,176,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,255,176,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: -20%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(79,255,176,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.8rem 2.4rem;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      animation: slideUp 0.5s ease both;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .brand-dot {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .input-wrap { position: relative; }
+
+    .input-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem 0.75rem 2.5rem;
+      font-family: 'Epilogue', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: rgba(79,255,176,0.04);
+      box-shadow: 0 0 0 3px rgba(79,255,176,0.1);
+    }
+
+    input::placeholder { color: var(--muted); opacity: 0.6; }
+
+    .toggle-pw {
+      position: absolute;
+      right: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0;
+      font-family: 'Epilogue', sans-serif;
+      transition: color 0.2s;
+    }
+    .toggle-pw:hover { color: var(--accent); }
+
+    .strength-bar {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      margin-top: 0.4rem;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s, background 0.3s;
+    }
+    .strength-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .terms input[type="checkbox"] {
+      width: auto;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      padding: 0;
+      border: none;
+      background: none;
+    }
+    .terms a { color: var(--accent); text-decoration: none; }
+    .terms a:hover { text-decoration: underline; }
+
+    button[type="submit"] {
+      width: 100%;
+      background: var(--accent);
+      color: #0d0f14;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(79,255,176,0.3);
+      margin-top: 0.4rem;
+    }
+    button[type="submit"]:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(79,255,176,0.4);
+    }
+    button[type="submit"]:active { transform: translateY(0); }
+
+    .signin-link {
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    .signin-link a { color: var(--accent); text-decoration: none; }
+    .signin-link a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.5rem; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <span class="brand-name">MyApp</span>
+  </div>
+
+  <h1>Create your account</h1>
+  <p class="subtitle">Join thousands of users. It only takes a moment.</p>
+
+  <!--
+    PHP ASSIGNMENT CONCEPTS USED:
+    - action="process.php"  → sends data to process.php
+    - method="POST"         → uses $_POST superglobal in PHP
+    - name attributes       → $_POST['fullname'], $_POST['email'], $_POST['password']
+    - required              → HTML5 validation before submission
+  -->
+  <form action="process.php" method="POST" id="signupForm">
+
+    <!-- Full Name field -->
+    <div class="field">
+      <label for="fullname">Full Name</label>
+      <div class="input-wrap">
+        <span class="input-icon">👤</span>
+        <input
+          type="text"
+          id="fullname"
+          name="fullname"
+          placeholder="Jane Doe"
+          required
+          autocomplete="name"
+        />
+      </div>
+    </div>
+
+    <!-- Email field -->
+    <div class="field">
+      <label for="email">Email Address</label>
+      <div class="input-wrap">
+        <span class="input-icon">✉️</span>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="jane@example.com"
+          required
+          autocomplete="email"
+        />
+      </div>
+    </div>
+
+    <!-- Password field -->
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔒</span>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Min. 8 characters"
+          required
+          autocomplete="new-password"
+          oninput="checkStrength(this.value)"
+        />
+        <button type="button" class="toggle-pw" onclick="togglePassword()">Show</button>
+      </div>
+      <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+      <span class="strength-label" id="strengthLabel">Password strength</span>
+    </div>
+
+    <!-- Terms checkbox -->
+    <div class="terms">
+      <input type="checkbox" id="terms" name="terms" required />
+      <label for="terms" style="text-transform:none;letter-spacing:0;font-size:0.82rem;color:var(--muted);">
+        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+      </label>
+    </div>
+
+    <button type="submit">Create Account &rarr;</button>
+
+  </form>
+
+  <p class="signin-link">Already have an account? <a href="#">Sign in</a></p>
+
+</div>
+
+<script>
+  function togglePassword() {
+    const input = document.getElementById('password');
+    const btn = input.nextElementSibling;
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = 'Hide';
+    } else {
+      input.type = 'password';
+      btn.textContent = 'Show';
+    }
+  }
+
+  function checkStrength(val) {
+    const fill  = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    let score = 0;
+    if (val.length >= 8)           score++;
+    if (/[A-Z]/.test(val))         score++;
+    if (/[0-9]/.test(val))         score++;
+    if (/[^A-Za-z0-9]/.test(val))  score++;
+
+    const levels = [
+      { pct:'0%',   color:'transparent', text:'Password strength' },
+      { pct:'25%',  color:'#ff6b6b',     text:'Weak' },
+      { pct:'50%',  color:'#ffd93d',     text:'Fair' },
+      { pct:'75%',  color:'#6bcb77',     text:'Good' },
+      { pct:'100%', color:'#4fffb0',     text:'Strong ✓' },
+    ];
+
+    fill.style.width      = levels[score].pct;
+    fill.style.background = levels[score].color;
+    label.textContent     = val.length === 0 ? 'Password strength' : levels[score].text;
+    label.style.color     = score === 0 ? 'var(--muted)' : levels[score].color;
+  }
+</script>
+
+</body>
+</html>
